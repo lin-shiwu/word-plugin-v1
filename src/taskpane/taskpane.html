@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关键词自动批注工具</title>
+    <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css" />
+    <link rel="stylesheet" href="taskpane.css">
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body class="ms-Fabric">
+    <div class="container">
+        <h1>👁‍🗨标书格式检查</h1>
+   
+        <div class="section-title">📍 省份格式模板</div>
+        <div class="section">
+            <!-- 选择省份调整格式，字号字体等等 -->
+                <div class="form-group">
+                    <div>
+                        <label for="provinceSelect">模板样式:</label>   
+                        <select id="provinceSelect" class="form-control">   
+                            <option value="">--请选择省份--</option>
+                            <option value="beijing">北京市</option>
+                            <option value="shanghai">上海市</option>
+                            <option value="hebei">河北省</option>
+                            
+                        </select>
+                    </div>
+                </div> 
+        </div>
+
+
+        <div class="section-title">📌标题格式</div>
+        <div class="section">
+                
+            
+                <div class="form-group">
+                    <div style="width: 100px;">
+                        <label for="fontNameByTitle"><input type="checkbox" class="selector" data-target="fontNameByTitle"> 字体</label>
+                        <select id="fontNameByTitle">
+                            <option value="宋体">宋体</option>
+                            <option value="微软雅黑">微软雅黑</option>
+                            <option value="黑体">黑体</option>
+                            <option value="楷体">楷体</option>
+                            <option value="仿宋">仿宋</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Arial">Arial</option>
+                        </select>
+                    </div>
+                     
+                    <div style="width: 100px;">
+                        <label for="fontSizeByTitle"><input type="checkbox" class="selector" data-target="fontSizeByTitle"> 字号</label>
+                        <input type="text"  id="fontSizeByTitle" value="四号" placeholder="标记说明">
+                    </div>
+
+                </div>                
+
+                <!-- 高级设置（折叠） -->
+                <details class="advanced">
+                    <summary>高级设置</summary>
+
+                    <div class="advanced-content">
+                        <div style="width: 100px;">
+                            <label for="indentationByTitle"><input type="checkbox" class="selector" data-target="indentationByTitle"> 缩进</label>
+                            <input type="number" id="indentationByTitle" class="form-control" min="0" max="10" step="0.5" value="2">
+                        </div>
+
+                        <div style="width: 100px; margin-top:5px;">
+                            <label for="lineSpacingByTitle"><input type="checkbox" class="selector" data-target="lineSpacingByTitle"> 行间距</label>
+                            <input type="number" id="lineSpacingByTitle" class="form-control" min="1" max="3" step="0.1" value="1.5">
+                        </div>
+                    </div>
+                    <div class="advanced-content">
+                        <div style="width: 100px;">
+                            <label for="spaceBeforeByTitle"><input type="checkbox" class="selector" data-target="spaceBeforeByTitle"> 段前</label>
+                            <input type="number" id="spaceBeforeByTitle" class="form-control" min="0" max="10" step="0.5" value="2">
+                        </div>
+
+                        <div style="width: 100px;">
+                            <label for="spaceAfterByTitle"><input type="checkbox" class="selector" data-target="spaceAfterByTitle"> 段后</label>
+                            <input type="number" id="spaceAfterByTitle" class="form-control" min="1" max="3" step="0.1" value="1.5">
+                        </div>
+                    </div>
+                </details>
+
+        </div>
+
+        <div class="section-title">📋正文格式</div>
+        <div class="section">
+                
+            
+                <div class="form-group">
+                    <div style="width: 100px;">
+                        <label for="fontNameByTxt"><input type="checkbox" class="selector" data-target="fontNameByTxt"> 字体</label>
+                        <select id="fontNameByTxt">
+                            <option value="宋体">宋体</option>
+                            <option value="微软雅黑">微软雅黑</option>
+                            <option value="黑体">黑体</option>
+                            <option value="楷体">楷体</option>
+                            <option value="仿宋">仿宋</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Arial">Arial</option>
+                        </select>
+                    </div>
+                     
+                    <div style="width: 100px;">
+                        <label for="fontSizeByTxt"><input type="checkbox" class="selector" data-target="fontSizeByTxt"> 字号</label>
+                        <input type="text"  id="fontSizeByTxt" value="四号" placeholder="标记说明">
+                    </div>
+
+                </div>                
+
+                <!-- 高级设置（折叠） -->
+                <details class="advanced">
+                    <summary>高级设置</summary>
+
+                    <div class="advanced-content">
+                        <div style="width: 100px;">
+                            <label for="indentationByTxt"><input type="checkbox" class="selector" data-target="indentationByTxt"> 缩进</label>
+                            <input type="number" id="indentationByTxt" class="form-control" min="0" max="10" step="0.5" value="2">
+                        </div>
+
+                        <div style="width: 100px;">
+                            <label for="lineSpacingByTxt"><input type="checkbox" class="selector" data-target="lineSpacingByTxt"> 行间距</label>
+                            <input type="number" id="lineSpacingByTxt" class="form-control" min="1" max="3" step="0.1" value="1.5">
+                        </div>
+                    </div>
+                    <div class="advanced-content">
+                        <div style="width: 100px;">
+                            <label for="spaceBeforeByTxt"><input type="checkbox" class="selector" data-target="spaceBeforeByTxt"> 段前</label>
+                            <input type="number" id="spaceBeforeByTxt" class="form-control" min="0" max="10" step="0.5" value="2">
+                        </div>
+
+                        <div style="width: 100px;">
+                            <label for="spaceAfterByTxt"><input type="checkbox" class="selector" data-target="spaceAfterByTxt"> 段后</label>
+                            <input type="number" id="spaceAfterByTxt" class="form-control" min="1" max="3" step="0.1" value="1.5">
+                        </div>
+                    </div>
+                </details>
+
+
+        </div>
+
+
+        <div class="section-title">📊表格格式</div>
+        <div class="section">
+                
+            
+                <div class="form-group">
+                    <div style="width: 100px;">
+                        <label for="fontNameByTable"><input type="checkbox" class="selector" data-target="fontNameByTable"> 字体</label>
+                        <select id="fontNameByTable">
+                            <option value="宋体">宋体</option>
+                            <option value="微软雅黑">微软雅黑</option>
+                            <option value="黑体">黑体</option>
+                            <option value="楷体">楷体</option>
+                            <option value="仿宋">仿宋</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Arial">Arial</option>
+                        </select>
+                    </div>
+                     
+                    <div style="width: 100px;">
+                        <label for="fontSizeByTable"><input type="checkbox" class="selector" data-target="fontSizeByTable"> 字号</label>
+                        <input type="text"  id="fontSizeByTable" value="四号" placeholder="标记说明">
+                    </div>
+
+                </div>                
+
+                <!-- 高级设置（折叠） -->
+                <details class="advanced">
+                    <summary>高级设置</summary>
+
+                    <div class="advanced-content">
+                        <div style="width: 100px;">
+                            <label for="indentationByTable"><input type="checkbox" class="selector" data-target="indentationByTable">缩进</label>
+                            <input type="number" id="indentationByTable" class="form-control" min="0" max="10" step="0.5" value="2">
+                        </div>
+
+                        <div style="width: 100px; margin-top:5px;">
+                            <label for="lineSpacingByTable"><input type="checkbox" class="selector" data-target="lineSpacingByTable">行间距</label>
+                            <input type="number" id="lineSpacingByTable" class="form-control" min="1" max="3" step="0.1" value="1.5">
+                        </div>
+                    </div>
+                    <div class="advanced-content">
+                        <div style="width: 100px;">
+                            <label for="spaceBeforeByTable"><input type="checkbox" class="selector" data-target="spaceBeforeByTable"> 段前</label>
+                            <input type="number" id="spaceBeforeByTable" class="form-control" min="0" max="10" step="0.5" value="2">
+                        </div>
+
+                        <div style="width: 100px;">
+                            <label for="spaceAfterByTable"><input type="checkbox" class="selector" data-target="spaceAfterByTable"> 段后</label>
+                            <input type="number" id="spaceAfterByTable" class="form-control" min="1" max="3" step="0.1" value="1.5">
+                        </div>
+                    </div>
+                </details>
+
+        </div>
+
+        <!-- <div class="section"> -->
+            <!-- <div class="section-title">📐 格式调整</div> -->
+            <label style="font-size: 18px;"><input type="checkbox" class="selectorByUtils" data-target="singeControl"> 孤行控制</label>
+            <label style="font-size: 18px;"><input type="checkbox" class="selectorByUtils" data-target="deleteSpace"> 删除空格</label>
+            <label style="font-size: 18px;"><input type="checkbox" class="selectorByUtils" data-target="deleteBlank"> 删除空行</label>
+            <label style="font-size: 18px;"><input type="checkbox" class="selectorByUtils" data-target="lineSpacing"> 图片检查</label>
+             <div class="button-group">
+                    <button id="applyFormat" class="btn-primary">整改</button>
+                    <button id="resetForm" class="btn-secondary">重置</button>
+                </div>  
+            <button class="ms-Button" id="check-seleceDocment-btn">格式检查</button>
+            <button class="ms-Button" id="delete-comments-btn">删除批注</button>
+            <!-- <button id="remove-empty-lines" class="button-danger">删除空行和空段落</button> -->
+        <!-- </div> -->
+        
+        
+        <div id="status" class="status"></div>
+        <div class="section">
+            <div class="section-title">📄 操作日志</div>
+            <div id="log" class="log"></div>
+        </div>
+        
+    </div>
+</body>
+</html>
