@@ -15,7 +15,7 @@ Office.onReady(() => {
 
 //    document.getElementById('set-exactLine-btn').addEventListener("click",setExactLineSpacing)
 
-   document.getElementById('delete-comments-btn').addEventListener("click",deleteCommentsFromSelectedParagraph)
+//    document.getElementById('delete-comments-btn').addEventListener("click",deleteCommentsFromSelectedParagraph)
 
     //根据选择的省份进行格式变换        
     document.getElementById('applyFormat').addEventListener("click",applyFormat)
